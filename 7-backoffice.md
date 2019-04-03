@@ -130,3 +130,24 @@ You can use either css files or scss files for styling your backoffice extension
 *Con*
 
 - maintenance nightmare
+
+## Configuration for a user or a user group
+
+The `principal` attribute of a `<context>` tag is matched against `Employee.uid` and then against all the `UserGroup.uid` that the user belongs to.
+
+So a specific configuration for a user/usergroup has to match against that
+
+There is also the concept of "authorities", but that's **not** used for per-widget configuration, but for the overall structure of the backoffice, what widgets that are available. Those are matched against `BackofficeRole.authorities`
+
+```xml
+<context component="perspective-view-switcher" principal="usergroup">
+    <y:view-switcher xmlns:y="http://www.hybris.com/cockpitng/config/viewSwitcher">
+<!-- here is a pitfall: this authority tag matches against BackofficeRole.authorities-->
+<!-- so you need to define the authority, too!-->
+        <y:authority name="authorityofbackofficerole">
+            <y:view id="hmc2"/>
+        </y:authority>
+    </y:view-switcher>
+</context>
+```
+
