@@ -25,7 +25,7 @@ used as widget controller in the `definition.xml` of the widget:
 </widget-definition>
 ```
 
-The controller is re-compiled on every page refersh in the browser, even Spring
+The controller is re-compiled on every page refresh in the browser, even Spring
 dependencies are injected correctly!
 
 Unfortunately, this only works for Widgets, for Actions or Editors you have to
