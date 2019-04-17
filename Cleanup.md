@@ -29,10 +29,6 @@ which impex provides out-of-the-box.
     REMOVE CatalogVersionSyncCronJob;pk[unique=true];;
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {CatalogVersionSyncCronJob! as cj left join trigger as t on {t:cronJob} = {cj:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
 
-    # left-over job logs
-    REMOVE JobLog; pk[unique=true]
-    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
-
     # solr index cronjobs
     REMOVE SolrIndexerCronJob;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {cj:pk} from {SolrIndexerCronJob! as cj left join trigger as t on {t:cronJob} = {cj:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
@@ -44,6 +40,10 @@ which impex provides out-of-the-box.
     # solr index jobs
     REMOVE ServicelayerJob;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk},{code} from {ServicelayerJob! as j left join trigger as t on {t:job} = {j:pk} } where ( {j:code} like 'solrIndexerJob_full_%' or {j:code} like 'solrIndexerJob_update_%') and {t:pk} is null"");"
+
+    # left-over job logs
+    REMOVE JobLog; pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
     ```
 1. Use the generated zip file to delete all items
 
