@@ -26,6 +26,10 @@ The cleanup is done via generated impex scripts so it happens correctly via the 
 You could also write a groovy script, but then you would have to implement your own multi-threading, 
 which impex provides out-of-the-box.
 
+> The impex script below is just a baseline, feel free to add additional types and/or modify the queries to
+> select the items that need to be deleted as necessary for your project!
+>
+> Common candidates are: Old Carts, old Orders (if order fulfillment happens in another system), deactivated user accounts etc
 
 1. Export the items to remove. Go to hac: Console -> ImpEx Export
     ```impex
