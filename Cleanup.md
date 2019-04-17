@@ -4,8 +4,12 @@ Here are some steps and guidelines on how to keep your system clean
 
 ## Regular cleanup and maintenance
 
-Make sure you have regular maintenance / cleanup jobs implemented and scheduled for your project!
+First and foremost:
+**Always take care to remove any temporary items as soon as you are done using them.**
+
+If that's not possible / feasable, at least make sure you have regular maintenance / cleanup jobs implemented and scheduled for your project!
 (Check [Creating Strategy to Process Instances][maintenance] for more info on how to do so)
+
 
 Also make sure to configure maximum amount of saved values as low as possible, check [SavedValues Cleanup][saved] for more details.
 
