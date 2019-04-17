@@ -47,7 +47,7 @@ which impex provides out-of-the-box.
 
     # left-over job logs
     REMOVE JobLog; pk[unique=true]
-    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {cronjob} is null"");"
     ```
 1. Use the generated zip file to delete all items
 
