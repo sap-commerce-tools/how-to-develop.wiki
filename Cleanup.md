@@ -13,6 +13,7 @@ which impex provides out-of-the-box.
 1. Export the items to remove. Go to hac: Console -> ImpEx Export
     ```impex
     # Assumption: you don't have any Impex jobs that you explicitly configure / schedule
+    # -> you can delete everything related to impex
     REMOVE ImpexMedia;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpexMedia!}"");"
     
