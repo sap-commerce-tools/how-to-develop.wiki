@@ -29,7 +29,14 @@ which impex provides out-of-the-box.
 > The impex script below is just a baseline, feel free to add additional types and/or modify the queries to
 > select the items that need to be deleted as necessary for your project!
 >
-> Common candidates are: Old Carts, old Orders (if order fulfillment happens in another system), deactivated user accounts etc
+> Common candidates are:
+>
+> - old Carts
+> - old Orders (if order fulfillment happens in another system)
+> - deactivated user accounts
+> - discontinued products (including all related data like images)
+> - unused WCMS content
+> - ...
 
 1. Export the items to remove. Go to hac: Console -> ImpEx Export
     ```impex
