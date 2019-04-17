@@ -1,9 +1,19 @@
-Your Commerce project is running for a while, and maybe you think about changing your hoster or moven to the cloud.
+Your project is running for a while, and like every system, there is temporary data accumulating and clogging up the database or the media folder. 
 
-How do you reduce the amount accumulated data in your DB and media folder?
+Here are some steps and guidelines on how to keep your system clean
 
-> **Hint** Make sure you have maintenance / cleanup jobs implemented for your project!\
-> Check https://help.hybris.com/1811/hcd/8b9ba2218669101483e7f2ca38a2de96.html for more info
+## Regular cleanup and maintenance
+
+Make sure you have regular maintenance / cleanup jobs implemented and scheduled for your project!
+(Check [Creating Strategy to Process Instances][maintenance] for more info on how to do so)
+
+Also make sure to configure maximum amount of saved values as low as possible, check [SavedValues Cleanup][saved] for more details.
+
+And last, but not least, configure the `cleanUpLogsJobPerformable` to regularly delete cronjob log files, as described [here][logs] under the headline "CronJob Logs Clean-up"
+
+[saved]: https://help.hybris.com/1811/hcd/076cde47206048b9ada3fa0d336c1060.html
+[maintenance]: https://help.hybris.com/1811/hcd/8b9ba2218669101483e7f2ca38a2de96.html
+[logs]: https://help.hybris.com/1811/hcd/8b9ce4868669101499b2f0f25ef9395f.html
 
 ## One-time Cleanup Procedure
 
