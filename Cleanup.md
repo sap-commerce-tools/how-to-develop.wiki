@@ -2,7 +2,10 @@ Your Commerce project is running for a while, and maybe you think about changing
 
 How do you reduce the amount accumulated data in your DB and media folder?
 
-## Cleanup Procedure
+> **Hint** Make sure you have maintenance / cleanup jobs implemented for your project!\
+> Check https://help.hybris.com/1811/hcd/8b9ba2218669101483e7f2ca38a2de96.html for more info
+
+## One-time Cleanup Procedure
 
 The cleanup is done via generated impex scripts so it happens correctly via the hybris persistence.
 
