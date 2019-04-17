@@ -29,16 +29,21 @@ which impex provides out-of-the-box.
     REMOVE CatalogVersionSyncCronJob;pk[unique=true];;
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {CatalogVersionSyncCronJob! as cj left join trigger as t on {t:cronJob} = {cj:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
 
-    # solr index cronjobs
-    REMOVE SolrIndexerCronJob;pk[unique=true]
-    "#% impex.exportItemsFlexibleSearch(""select {pk},{code} from {ServicelayerJob! as j left join trigger as t on {t:job} = {j:pk} } where ( {j:code} like 'solrIndexerJob_full_%' or {j:code} like 'solrIndexerJob_update_%') and {t:pk} is null"");"
-
-    # solr index jobs
-    REMOVE ServicelayerJob;pk[unique=true]
-
     # left-over job logs
     REMOVE JobLog; pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
+
+    # solr index cronjobs
+    REMOVE SolrIndexerCronJob;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {cj:pk} from {SolrIndexerCronJob! as cj left join trigger as t on {t:cronJob} = {cj:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
+
+    # solr hot update jobs
+    REMOVE SolrIndexerHotUpdateCronJob;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {SolrIndexerHotUpdateCronJob!}"");"
+
+    # solr index jobs
+    REMOVE ServicelayerJob;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk},{code} from {ServicelayerJob! as j left join trigger as t on {t:job} = {j:pk} } where ( {j:code} like 'solrIndexerJob_full_%' or {j:code} like 'solrIndexerJob_update_%') and {t:pk} is null"");"
     ```
 1. Use the generated zip file to delete all items
 
@@ -58,7 +63,7 @@ which impex provides out-of-the-box.
 
 Saved Values = item modification history displayed in the admin tab of the backoffice.
 
-It is recommend to keep as little history as possible!
+It is recommend to keep as little history as possible, because you will accumulate a lot of garbage in your database otherwise.
 
 ```properties
 # Specifies the number of entries displayed in the "Last Changes" field on the "Administration" tab
@@ -68,7 +73,10 @@ It is recommend to keep as little history as possible!
 hmc.storing.modifiedvalues.size=0
 ```
 
-execute this script in the hac scripting console(*make sure you enable commit mode!*)
+Deleting those items with impex as shown above is not feasible, because there are usually millions of entries to delete.
+
+
+execute this script in the hac scripting console(**make sure you enable commit mode!**)
 ```groovy
 jdbcTemplate.update("TRUNCATE TABLE savedvalues")
 jdbcTemplate.update("TRUNCATE TABLE savedvalueentry")
@@ -81,7 +89,4 @@ DELETE FROM props WHERE itemtypepk IN (
 """)
 ```
 
-Since this operates directly on the database, make sure to clear all caches / restart the server, or even better, execute the SQL statements during
-a system downtime directly on the database!
-
-Deleting those items with impex as shown above is not feasible, because there are usually millions of entries to delete.
+Since this operates directly on the database, make sure to clear all caches / restart the server, or even better, execute the SQL statements during a system downtime directly on the database!
