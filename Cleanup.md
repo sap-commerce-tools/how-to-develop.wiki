@@ -1,0 +1,75 @@
+## Cleanup Procedure
+
+The cleanup is done via generated impex scripts so it happens correctly via the hybris persistence.
+
+One could also write a groovy script, but then you would have to implement your own multi-threading, 
+which impex provides out-of-the-box.
+
+
+1. Export the items to remove. Go to hac: Console -> ImpEx Export
+    ```impex
+    REMOVE ImpexMedia;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpexMedia!}"");"
+    
+    REMOVE ImpExExportMedia;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpExExportMedia!}"");"
+    
+    # left-over job logs
+    REMOVE JobLog; pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
+    
+    REMOVE ImpExImportCronJob;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpExImportCronJob!}"");"
+    
+    REMOVE ImpExExportCronJob;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpExExportCronJob!}"");"
+    
+    # unscheduled catalog syncs, with a auto-generated code
+    REMOVE CatalogVersionSyncCronJob;pk[unique=true];;
+    "#% impex.exportItemsFlexibleSearch(""select {pk},{code} from {CatalogVersionSyncCronJob as cj left join trigger as t on {t:cronJob} = {t:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
+    ```
+1. Use the generated zip file to delete all items
+
+    1. Open Backoffice, Sytem -> Tools -> Import
+    1. "Upload" zip file from step 1, "Create"
+    1. Select `importscript.impex` as "Import file in ZIP"
+    1. "Next"
+    1. make sure that "Allow code execution from within the file" is checked
+    1. "Start"
+    
+   You can ignore any errors when importing/deleting the data
+  
+1. Go to hac, Maintenance -> Cleanup -> Delete Orphaned Media\
+   It takes a while for the list of orphaned files to load, be patient...
+
+## Cleanup saved values and `props` table
+
+Saved Values = item modification history displayed in the admin tab of the backoffice.
+
+It is recommend to keep as little history as possible!
+
+```properties
+# Specifies the number of entries displayed in the "Last Changes" field on the "Administration" tab
+# in the hybris Management Console. The very last change (if available) is always displayed,
+# even if this property is set to 0 (zero).
+
+hmc.storing.modifiedvalues.size=0
+```
+
+execute this script in the hac scripting console(*make sure you enable commit mode!*)
+```groovy
+jdbcTemplate.update("TRUNCATE TABLE savedvalues")
+jdbcTemplate.update("TRUNCATE TABLE savedvalueentry")
+jdbcTemplate.update("""
+DELETE FROM props WHERE itemtypepk IN ( 
+    SELECT pk FROM composedtypes 
+    WHERE internalcode = 'SavedValues' 
+    OR internalcode = 'SavedValueEntry' 
+)
+""")
+```
+
+Since this operates directly on the database, make sure to clear all caches / restart the server, or even better, execute the SQL statements during
+a system downtime directly on the database!
+
+Deleting those items with impex as shown above is not feasible, because there are usually millions of entries to delete.
