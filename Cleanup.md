@@ -1,22 +1,23 @@
+Your Commerce project is running for a while, and maybe you think about changing your hoster or moven to the cloud.
+
+How do you reduce the amount accumulated data in your DB and media folder?
+
 ## Cleanup Procedure
 
 The cleanup is done via generated impex scripts so it happens correctly via the hybris persistence.
 
-One could also write a groovy script, but then you would have to implement your own multi-threading, 
+You could also write a groovy script, but then you would have to implement your own multi-threading, 
 which impex provides out-of-the-box.
 
 
 1. Export the items to remove. Go to hac: Console -> ImpEx Export
     ```impex
+    # Assumption: you don't have any Impex jobs that you explicitly configure / schedule
     REMOVE ImpexMedia;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpexMedia!}"");"
     
     REMOVE ImpExExportMedia;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpExExportMedia!}"");"
-    
-    # left-over job logs
-    REMOVE JobLog; pk[unique=true]
-    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
     
     REMOVE ImpExImportCronJob;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpExImportCronJob!}"");"
@@ -24,13 +25,24 @@ which impex provides out-of-the-box.
     REMOVE ImpExExportCronJob;pk[unique=true]
     "#% impex.exportItemsFlexibleSearch(""select {pk} from {ImpExExportCronJob!}"");"
     
-    # unscheduled catalog syncs, with a auto-generated code
+    # unscheduled catalog syncs, with an auto-generated code
     REMOVE CatalogVersionSyncCronJob;pk[unique=true];;
-    "#% impex.exportItemsFlexibleSearch(""select {pk},{code} from {CatalogVersionSyncCronJob as cj left join trigger as t on {t:cronJob} = {t:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {CatalogVersionSyncCronJob! as cj left join trigger as t on {t:cronJob} = {cj:pk} } where {cj:code} like '0000____' and {t:pk} is null"");"
+
+    # solr index cronjobs
+    REMOVE SolrIndexerCronJob;pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk},{code} from {ServicelayerJob! as j left join trigger as t on {t:job} = {j:pk} } where ( {j:code} like 'solrIndexerJob_full_%' or {j:code} like 'solrIndexerJob_update_%') and {t:pk} is null"");"
+
+    # solr index jobs
+    REMOVE ServicelayerJob;pk[unique=true]
+
+    # left-over job logs
+    REMOVE JobLog; pk[unique=true]
+    "#% impex.exportItemsFlexibleSearch(""select {pk} from {JobLog} where {owner} is null"");"
     ```
 1. Use the generated zip file to delete all items
 
-    1. Open Backoffice, Sytem -> Tools -> Import
+    1. Open Backoffice, System -> Tools -> Import
     1. "Upload" zip file from step 1, "Create"
     1. Select `importscript.impex` as "Import file in ZIP"
     1. "Next"
