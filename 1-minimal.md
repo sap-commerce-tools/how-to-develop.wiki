@@ -4,7 +4,7 @@
 |---|
 |`1-minimal`|
 
-Have you ever wondered what files *really* need for a SAP Commerce extension?
+Have you ever wondered what files are *really* necessary for a SAP Commerce extension?
 
 The only really required file is: `extensioninfo.xml`
 
