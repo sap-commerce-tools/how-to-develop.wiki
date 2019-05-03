@@ -13,8 +13,8 @@ Things to consider when writing custom item types:
   the build never touches that file again. Committing the file avoids build errors
   when switching branches.
 
-  The execption to this rule is when you extend a abstract type, like `SimpleCMSComponent`.
-  Then you *have to* define the `jaloClass` otherwise your new type is also abstract.
+  > **PITFALL** The exception to this rule is when you extend a abstract type, like `SimpleCMSComponent`.
+  > Then you **have to** define the `jaloClass` otherwise your new type is also abstract.
 - Always define a `<deployment>` if the type extends `GenericItem`, which it does by default
 - If your new type extends a type that already defines a `<deployment>`, do not add
   a new deployment for your new type. If you do so, the platform creates very poor SQL
