@@ -1,3 +1,10 @@
+
+-----
+
+**A more extensive and official version of this article is on its way, stay tuned!**
+
+-----
+
 Your project is running for a while, and like every system, there is temporary data accumulating and clogging up the database or the media folder. 
 
 Here are some steps and guidelines on how to keep your system clean
