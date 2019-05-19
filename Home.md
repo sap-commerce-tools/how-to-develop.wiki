@@ -1,4 +1,5 @@
 # How to develop SAP Commerce
+[![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W7VS24)
 
 To follow this tutorial, clone the repo and checkout the git tag specified at the
 top of the chapter.
